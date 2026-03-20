@@ -1,0 +1,78 @@
+# project.yaml — 品牌替换项目配置模板
+# 运营填写后交给 OpenClaw 执行
+
+project_name: ""           # 项目名称
+client: ""                 # 客户名称
+
+# === 品牌信息 ===
+brand:
+  name: ""                 # 目标品牌名
+  name_en: ""              # 英文名（用于 prompt）
+  category: ""             # 品类：啤酒/饮料/零食/护肤/日用品
+  container_type: ""       # 容器类型：bottle / can / box / tube / pouch
+  old_brand_keywords:      # 原视频中的旧品牌关键词（用于质检）
+    - ""
+
+# === 素材路径 ===
+assets:
+  brand_images:            # 品牌参考图（按优先级排列）
+    - path: ""             # 图片路径
+      container_type: ""   # 容器类型：bottle / can
+      angle: "front"       # 角度：front / side / back / multi
+      priority: 1          # 优先级（1=最高）
+  brand_logo: null         # Logo 透明底（可选）
+  source_video: ""         # 原视频路径
+  source_video_ratio: ""   # 原视频实际比例：9:16 / 3:4 / 16:9 / 1:1
+
+# === 输出要求 ===
+output:
+  target_ratio: "9:16"     # 目标比例
+  resolution: "720x1280"   # 基准分辨率
+  fps: 24
+  codec: "h264"
+  pixel_format: "yuv420p"
+
+# === 多平台输出（按需勾选）===
+deliverables:
+  - name: "full"
+    resolution: "720x1280"
+    crf: 18
+    audio_bitrate: "128k"
+    description: "正式交付版"
+  # - name: "douyin"
+  #   resolution: "1080x1920"
+  #   crf: 20
+  #   audio_bitrate: "192k"
+  #   description: "抖音高清版"
+  # - name: "preview"
+  #   resolution: "480x854"
+  #   crf: 32
+  #   audio_bitrate: "48k"
+  #   description: "快速预览版"
+
+# === 生成配置 ===
+generation:
+  primary_api: "seedance"  # 主力 API：seedance / kling / runway
+  fallback_apis:           # 备选 API
+    - "kling"
+  candidates_per_segment: 4
+  clean_candidates: 2
+  max_retries: 2
+  upload_retries: 3
+  parallel_segments: 4
+  poll_interval_s: 15
+  poll_timeout_s: 600
+
+# === 风险策略 ===
+risk_policy:
+  allow_artistic_fallback: true
+  allow_edge_crop: true
+  max_crop_percent: 15
+  allow_freeze_trim: true
+  max_degraded_segments: 2
+  sensitive_content: "none"  # none / alcohol / tobacco
+
+# === 预算控制 ===
+budget:
+  max_credits: 400
+  alert_threshold: 300

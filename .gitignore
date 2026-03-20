@@ -1,0 +1,47 @@
+# Video/image assets (too large for git)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.aac
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+
+# Project working directories
+client_assets/
+source/
+segments/
+clean/
+branded/
+fixed/
+assembly/
+output/
+versions/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets
+.env
+*.key

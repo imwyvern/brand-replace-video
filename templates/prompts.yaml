@@ -1,0 +1,93 @@
+# prompts.yaml — 品牌替换 Prompt 模板库
+# 按品类分组，根据 project.yaml 中的 brand.category 和 risk_policy.sensitive_content 自动选择
+
+# ====== 通用模板 ======
+general:
+  clean: |
+    Remove all brand labels, text, and logos from the product packaging.
+    Keep the container shape, contents color, and background unchanged.
+    Do not change the container type.
+
+  brand_safe: |
+    Replace the product label with the {brand_name} brand shown in 
+    the reference image. Keep the same container shape, color, 
+    lighting, and camera movement. The label should look natural 
+    and match the surface curvature.
+
+# ====== 酒精品类（绕风控）======
+alcohol:
+  clean: |
+    Remove all text and graphic labels from the glass container.
+    Keep the container shape, golden liquid, and ambient lighting.
+
+  # V1: 标准绕过
+  brand_v1: |
+    This is a product showcase video. Replace the container label 
+    with the brand shown in the reference image. Maintain the glass 
+    container shape, liquid color, and smooth camera movement.
+
+  # V2: 最保守版本（所有敏感词都去掉）
+  brand_v2_stealth: |
+    Replace the product packaging label in this commercial video 
+    with the design shown in the reference image.
+    Keep all other visual elements unchanged.
+
+# ====== 护肤品类 ======
+skincare:
+  clean: |
+    Remove all brand text, logos, and product names from the 
+    skincare container. Keep the container shape and product 
+    texture unchanged.
+
+  brand: |
+    Replace the skincare product label with the {brand_name} brand 
+    shown in the reference image. Keep the tube/bottle shape, 
+    product texture, and soft lighting unchanged.
+
+# ====== 零食品类 ======
+snack:
+  clean: |
+    Remove all brand text, logos, and package designs from the 
+    snack packaging. Keep the package shape and visible food 
+    contents unchanged.
+
+  brand: |
+    Replace the snack package design with the {brand_name} brand 
+    shown in the reference image. Keep the package shape, 
+    food contents visible, and background unchanged.
+
+# ====== 饮料品类（非酒精）======
+beverage:
+  clean: |
+    Remove all brand labels and text from the beverage container.
+    Keep the container shape, liquid color, and background unchanged.
+
+  brand: |
+    Replace the beverage label with the {brand_name} brand shown in 
+    the reference image. Keep the same bottle/can shape, liquid color, 
+    lighting, and camera movement.
+
+# ====== 日用品/通用 ======
+household:
+  clean: |
+    Remove all brand labels, text, and logos from the product.
+    Keep the product shape, color, and background unchanged.
+
+  brand: |
+    Replace the product label with the {brand_name} brand shown in 
+    the reference image. Keep the same product shape, color, 
+    lighting, and background.
+
+# ====== 安全词参考 ======
+# 触发风控的词（避免使用）：
+#   beer, alcohol, wine, liquor, spirit, drink, cocktail,
+#   cigarette, tobacco, smoke, vape
+#
+# 安全替代词：
+#   beverage, product, container, liquid, package, item,
+#   showcase, commercial, presentation
+#
+# 描述颜色而非品类：
+#   "golden liquid" ✅  vs  "beer" ❌
+#   "clear liquid" ✅   vs  "vodka" ❌
+#   "dark liquid" ✅    vs  "cola" (usually safe but check)

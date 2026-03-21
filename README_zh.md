@@ -1,6 +1,17 @@
-# 🎬 Brand Replace Video — 爆款视频品牌替换工作流
+<div align="center">
+
+# 🎬 Brand Replace Video
+
+**AI 驱动的爆款视频品牌替换工作流**
+**任何品牌 · 任何风格 · 可交付产出**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
+[![ffmpeg](https://img.shields.io/badge/ffmpeg-5.0+-orange.svg)](https://ffmpeg.org)
 
 [English](README.md) · 中文
+
+</div>
 
 > 把爆款视频中的旧品牌替换为目标品牌，保留原视频的节奏、运镜和氛围。
 

@@ -1,58 +1,60 @@
-# 🎬 Brand Replace Video — 爆款视频品牌替换工作流
+# 🎬 Brand Replace Video — Viral Video Brand Replacement Workflow
 
-> 把爆款视频中的旧品牌替换为目标品牌，保留原视频的节奏、运镜和氛围。
+English · [中文](README_zh.md)
 
-基于实际项目经验沉淀：海拉尔啤酒 × 青白湖啤酒爆款视频替换（8 段 30s，7 轮迭代，最终交付）。
+> Replace the old brand in viral videos with a target brand, preserving the original video's rhythm, camera movement, and atmosphere.
+
+Built from real project experience: Hailar Beer × Qingbaihu Beer viral video replacement (8 × 30s clips, 7 iterations, final delivery).
 
 ---
 
-## ✨ 特性
+## ✨ Features
 
-- **两步法**：Clean（去旧品牌）→ Brand（贴新品牌），成功率高于一步到位
-- **段落分类**：REPLACE / SKIP / CROP_ONLY / ARTISTIC，节省 30%+ credits
-- **自动质检**：冻结帧检测、编码参数校验、候选自动排序
-- **异常修复决策树**：旧品牌残留、瓶变罐、风控拦截、冻结尾巴……每种问题有固定修复路径
-- **多平台导出**：抖音 / 小红书 / 快手 / 视频号 / 朋友圈一键导出
-- **预算控制**：Credits 追踪 + 预警 + 超限暂停
-- **可复用 Clean Base**：同一爆款做 N 个品牌版本时，第 2+ 个品牌成本减 28%
+- **Two-Step Method**: Clean (remove old brand) → Brand (apply new brand) — higher success rate than one-shot replacement
+- **Segment Classification**: REPLACE / SKIP / CROP_ONLY / ARTISTIC — saves 30%+ credits
+- **Auto QA**: Frozen frame detection, encoding parameter validation, automatic candidate ranking
+- **Issue Resolution Decision Tree**: Old brand residue, bottle-to-can morphing, content moderation blocks, frozen tails… each issue has a fixed repair path
+- **Multi-Platform Export**: Douyin / Xiaohongshu / Kuaishou / Channels / Moments — one-click export
+- **Budget Control**: Credits tracking + alerts + over-limit pause
+- **Reusable Clean Base**: When producing N brand versions from the same viral video, the 2nd+ brand costs 28% less
 
-## 📊 效果数据
+## 📊 Performance Data
 
-| 指标 | 数值 |
-|------|------|
-| 单条 30s 视频成本 | ~250 credits ($5-10) |
-| 生产时间 | 2-6 小时 |
-| 一次通过率（非酒精） | 70-80% |
-| 一次通过率（酒精类） | 40-50% |
-| vs 人工剪辑成本 | 节省 90%+ |
+| Metric | Value |
+|--------|-------|
+| Cost per 30s video | ~250 credits ($5–10) |
+| Production time | 2–6 hours |
+| First-pass rate (non-alcohol) | 70–80% |
+| First-pass rate (alcohol) | 40–50% |
+| vs. manual editing cost | 90%+ savings |
 
-## 🏗 架构
+## 🏗 Architecture
 
 ```
-运营填写 project.yaml
+Ops fills in project.yaml
         ↓
-Step 0: 素材预处理 → 比例裁切 + 难度评估
-Step 1: 切段 → 3-5s 小段
-Step 2: Clean → 去旧品牌（2 候选/段）
-Step 3: Brand → 贴新品牌（4 候选/段）
-Step 4: 自动质检 → 打标签 + 选最佳
-Step 5: 修复异常段 → 裁切/截断/降级/重跑
-Step 6: 拼接 → normalize + crossfade + 重编码
-Step 7: 多平台导出
-Step 8: 交付验收
+Step 0: Preprocessing → aspect ratio crop + difficulty assessment
+Step 1: Segmentation → 3-5s clips
+Step 2: Clean → remove old brand (2 candidates/segment)
+Step 3: Brand → apply new brand (4 candidates/segment)
+Step 4: Auto QA → label + pick best
+Step 5: Fix anomalies → crop/truncate/downgrade/retry
+Step 6: Concatenation → normalize + crossfade + re-encode
+Step 7: Multi-platform export
+Step 8: Delivery & acceptance
 ```
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 1. 初始化项目
+### 1. Initialize Project
 
 ```bash
 ./scripts/init_project.sh my_project/
 ```
 
-### 2. 填写配置
+### 2. Fill in Configuration
 
-编辑 `my_project/project.yaml`：
+Edit `my_project/project.yaml`:
 ```yaml
 brand:
   name: "海拉尔"
@@ -65,17 +67,17 @@ assets:
       container_type: "bottle"
 ```
 
-### 3. 预处理
+### 3. Preprocessing
 
 ```bash
-# 比例裁切（3:4 → 9:16）
+# Aspect ratio crop (3:4 → 9:16)
 ./scripts/preprocess.sh my_project/client_assets/original.mp4 9:16 my_project/source/
 
-# 切段
+# Segmentation
 ./scripts/segment.sh auto my_project/source/source_cropped.mp4 my_project/segments/
 ```
 
-### 4. 生成 + 质检
+### 4. Generate + QA
 
 ```python
 from scripts.api_client import TopViewClient, CreditsTracker
@@ -83,89 +85,89 @@ from scripts.api_client import TopViewClient, CreditsTracker
 tracker = CreditsTracker.load("my_project/logs/credits_tracker.json")
 client = TopViewClient(api_key="...", uid="...", tracker=tracker)
 
-# 上传 + 提交 + 轮询
+# Upload + submit + poll
 fid = client.upload("my_project/segments/M01.mp4")
 result = client.submit_and_poll(fid, prompt="...", label="M01-clean")
 client.download(result, "my_project/clean/M01/")
 ```
 
 ```bash
-# 质检
+# Quality check
 python scripts/quality_check.py batch my_project/branded/M01/
 python scripts/quality_check.py report my_project/
 ```
 
-### 5. 拼接 + 导出
+### 5. Concatenation + Export
 
 ```bash
-# 拼接
+# Concatenate
 ./scripts/concat.sh my_project/assembly/ my_project/source/audio.aac my_project/output/final.mp4
 
-# 多平台导出
+# Multi-platform export
 ./scripts/export.sh my_project/output/final.mp4 my_project/output/
 ```
 
-## 📁 项目目录结构
+## 📁 Project Directory Structure
 
 ```
 project/
-├── project.yaml          # 运营配置
-├── client_assets/        # 原始素材
-├── source/               # 预处理后
-├── segments/             # 切段
-├── clean/                # Clean 候选
-├── branded/              # Branded 候选
-├── fixed/                # 修复后的段
-├── assembly/             # 拼接中间文件
-├── output/               # 最终交付
-├── versions/             # 历史版本
-└── logs/                 # API 日志 + credits 追踪
+├── project.yaml          # Ops configuration
+├── client_assets/        # Raw assets
+├── source/               # After preprocessing
+├── segments/             # Segmented clips
+├── clean/                # Clean candidates
+├── branded/              # Branded candidates
+├── fixed/                # Fixed segments
+├── assembly/             # Concatenation intermediates
+├── output/               # Final deliverables
+├── versions/             # Version history
+└── logs/                 # API logs + credits tracking
 ```
 
-## 🛠 脚本说明
+## 🛠 Scripts
 
-| 脚本 | 用途 | 行数 |
-|------|------|:----:|
-| `api_client.py` | TopView/Seedance API 客户端 | 498 |
-| `quality_check.py` | 自动质检（冻结/编码/时长） | 480 |
-| `preprocess.sh` | 比例裁切 + 音频提取 | 88 |
-| `segment.sh` | 自动/手动切段 | 135 |
-| `concat.sh` | 拼接 + crossfade + 重编码 | 162 |
-| `export.sh` | 多平台批量导出 | 44 |
-| `init_project.sh` | 初始化项目目录 | 40 |
+| Script | Purpose | Lines |
+|--------|---------|:-----:|
+| `api_client.py` | TopView/Seedance API client | 498 |
+| `quality_check.py` | Auto QA (frozen/encoding/duration) | 480 |
+| `preprocess.sh` | Aspect ratio crop + audio extraction | 88 |
+| `segment.sh` | Auto/manual segmentation | 135 |
+| `concat.sh` | Concatenation + crossfade + re-encode | 162 |
+| `export.sh` | Multi-platform batch export | 44 |
+| `init_project.sh` | Initialize project directory | 40 |
 
-## ⚠️ 关键教训（血泪经验）
+## ⚠️ Hard-Won Lessons
 
-1. **容器类型必须匹配**：罐装参考图 + 玻璃瓶原片 = AI 把瓶变罐（失败率 44%）
-2. **xfade 输出 yuv444p**：必须加 `format=yuv420p`，否则拼接后播放器冻结
-3. **最终全片必须重编码**：不要用 `-c copy` 作为最终输出
-4. **API fail 先看 errorMsg**："Credit not enough" 被误判为不稳定，浪费 3 轮重试
-5. **S3 presigned URL 不带 Auth**：否则报 "Only one auth mechanism allowed"
-6. **切段不超 5s**：Seedance 超过 5s 后半段容易冻结
-7. **酒精类 prompt 绕词**：用 "beverage container" 不用 "beer"
+1. **Container type must match**: Can reference image + glass bottle footage = AI morphs bottle into can (44% failure rate)
+2. **xfade outputs yuv444p**: Must add `format=yuv420p`, otherwise the player freezes after concatenation
+3. **Final full video must be re-encoded**: Never use `-c copy` for the final output
+4. **On API fail, check errorMsg first**: "Credit not enough" was misdiagnosed as instability — wasted 3 retry rounds
+5. **S3 presigned URL: no Auth header**: Otherwise you get "Only one auth mechanism allowed"
+6. **Segments ≤ 5s**: Seedance freezes in the second half for clips longer than 5s
+7. **Alcohol prompt workaround**: Use "beverage container" instead of "beer"
 
-## 📋 SOP 文档
+## 📋 SOP Documentation
 
-完整 SOP 见 [`docs/brand-replace-sop-v0.3.md`](docs/brand-replace-sop-v0.3.md)，包含：
-- 9 步标准流程
-- 异常修复决策树
-- 成本估算模型
-- Prompt 模板库（5 品类）
-- 质检报告模板
-- 海拉尔项目完整时间线
+Full SOP available at [`docs/brand-replace-sop-v0.3.md`](docs/brand-replace-sop-v0.3.md), including:
+- 9-step standard workflow
+- Issue resolution decision tree
+- Cost estimation model
+- Prompt template library (5 categories)
+- QA report template
+- Hailar project complete timeline
 
-## 🔧 依赖
+## 🔧 Dependencies
 
 - **ffmpeg** ≥ 5.0
 - **Python** ≥ 3.10
 - **requests** (`pip install requests`)
-- **OpenCV** (可选，用于 numpy 冻结检测)：`pip install opencv-python numpy`
-- **视频生成 API**：TopView/Seedance（主力）、Kling/Runway（备选）
+- **OpenCV** (optional, for numpy-based frozen frame detection): `pip install opencv-python numpy`
+- **Video Generation API**: TopView/Seedance (primary), Kling/Runway (fallback)
 
 ## 📜 License
 
 MIT
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-基于 [OpenClaw](https://github.com/openclaw/openclaw) AI agent 平台开发和验证。
+Developed and validated on the [OpenClaw](https://github.com/openclaw/openclaw) AI agent platform.
